@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.CategoryDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.CategoryEntity" id="categoryMap">
+        <result property="title" column="title"/>
+        <result property="imgurl" column="imgurl"/>
+        <result property="cailiao" column="cailiao"/>
+        <result property="nandu" column="nandu"/>
+        <result property="zuofa" column="zuofa"/>
+        <result property="fenwei" column="fenwei"/>
+        <result property="shichang" column="shichang"/>
+        <result property="substatus" column="substatus"/>
+        <result property="dzs" column="dzs"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.CategoryView" >
+
+		SELECT  category.* FROM category  category 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.CategoryView" >
+		SELECT * FROM category  category <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+
+
+</mapper>
